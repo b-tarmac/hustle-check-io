@@ -1,65 +1,78 @@
-import Image from "next/image";
+import Script from "next/script";
+import { buildMetadata, HOMEPAGE_META } from "@/lib/seo/metadata";
+import {
+  Hero,
+  ModelSelector,
+  WhyHustleCheck,
+  HowItWorks,
+  ResultsPreview,
+  FiveSimulators,
+  TrustStrip,
+  FAQ,
+  FinalCta,
+} from "@/components/marketing";
+import { webApplicationSchema, faqSchema } from "@/lib/seo/schema";
 
-export default function Home() {
+const faqItems = [
+  {
+    question: "Is HustleCheck just a calculator?",
+    answer:
+      "No. HustleCheck is a simulation engine that models real-world mechanics: churn compounding, cashflow timing, payout delays, and operational drag — not just static formulas.",
+  },
+  {
+    question: "Do I need to create an account?",
+    answer:
+      "No. You can run any simulation instantly without signing up. A free account (or one-time Pro purchase) unlocks saved scenarios, scenario comparison, and PDF exports.",
+  },
+  {
+    question: "What if I do not know my exact numbers?",
+    answer:
+      "Start with your best estimate. The simulator is designed to show sensitivity — which inputs have the biggest impact on your outcome.",
+  },
+  {
+    question: "How are tool recommendations chosen?",
+    answer:
+      "Recommendations are generated dynamically based on your simulation output. We identify your primary bottleneck and recommend the specific tools that address it. We earn an affiliate commission if you sign up through our links.",
+  },
+  {
+    question: "What is the Pro upgrade?",
+    answer:
+      "Pro is a one-time purchase ($29) that unlocks scenario comparison, extended 36-month forecasts, PDF and CSV exports, and saved scenarios. Pay once, use forever.",
+  },
+  {
+    question: "Which business models does HustleCheck support?",
+    answer:
+      "HustleCheck supports five business models: SaaS and app businesses, service agencies, e-commerce and dropshipping, info products and online courses, and newsletter or media businesses.",
+  },
+];
+
+export const metadata = buildMetadata(HOMEPAGE_META);
+
+export default function HomePage() {
+  const webAppSchema = webApplicationSchema();
+  const faqSchemaData = faqSchema(faqItems);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <Script
+        id="webapp-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+      />
+      <Script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchemaData) }}
+      />
+      <Hero />
+      <ModelSelector />
+      <WhyHustleCheck />
+      <HowItWorks />
+      <ResultsPreview />
+      <FiveSimulators />
+      <TrustStrip />
+      <FAQ />
+      <FinalCta />
+    </>
   );
 }

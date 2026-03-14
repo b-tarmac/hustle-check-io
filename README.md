@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HustleCheck.io
+
+Business model simulation platform for solopreneurs and early-stage founders. Stress-test your business model before you build it.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router) + TypeScript
+- **Styling:** Tailwind CSS + shadcn/ui
+- **Charts:** Recharts
+- **Analytics:** PostHog
+- **Payments:** LemonSqueezy (Pro upgrade)
+- **Hosting:** Vercel
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in:
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `NEXT_PUBLIC_POSTHOG_KEY` — PostHog project API key (optional)
+- `NEXT_PUBLIC_POSTHOG_HOST` — PostHog host (default: https://app.posthog.com)
+- `NEXT_PUBLIC_LEMONSQUEEZY_CHECKOUT_URL` — LemonSqueezy checkout URL for Pro upgrade
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push to GitHub
+2. Import project in Vercel
+3. Add environment variables
+4. Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+- `app/` — Next.js App Router pages
+- `components/` — React components (marketing, quiz, results, simulators)
+- `lib/` — Utilities, simulations, SEO, analytics, billing
+- `lib/content/models.ts` — Vertical definitions and quiz questions
+- `lib/simulations/` — Client-side calculation engines
+
+## Routes
+
+- `/` — Homepage
+- `/quiz/[vertical]` — Quiz (saas, agency, ecommerce, info-products, newsletter)
+- `/results/[vertical]` — Results dashboard (shareable via query params)
+- `/simulators` — Simulator hub
+- `/simulators/[vertical]` — Pro simulators
+- `/legal/*` — Privacy, Terms, Affiliate Disclosure
